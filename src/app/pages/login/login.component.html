@@ -1,0 +1,59 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <h4 class="text-center mb-4">Iniciar sesión</h4>
+
+            <form [formGroup]="newForm" (ngSubmit)="login($event)" novalidate>
+              <div class="form-floating mb-3">
+                <input
+                  type="email"
+                  class="form-control"
+                  id="emailInput"
+                  placeholder="correo@dominio.com"
+                  formControlName="emailForm"
+                  [ngClass]="{'is-invalid': newForm.get('emailForm')?.invalid && newForm.get('emailForm')?.touched}"
+                  autocomplete="off"
+                />
+                <label for="emailInput">Correo</label>
+                <div class="invalid-feedback">Ingresa un correo válido.</div>
+              </div>
+
+              <div class="form-floating mb-3">
+                <input
+                  type="password"
+                  class="form-control"
+                  id="passwordInput"
+                  placeholder="••••••••"
+                  formControlName="passwordForm"
+                  [ngClass]="{'is-invalid': newForm.get('passwordForm')?.invalid && newForm.get('passwordForm')?.touched}"
+                  autocomplete="off"
+                />
+                <label for="passwordInput">Contraseña</label>
+                <div class="invalid-feedback">La contraseña es requerida.</div>
+              </div>
+
+              <button class="btn btn-primary w-100" type="submit" [disabled]="showSpinner || newForm.invalid">
+                <span *ngIf="!showSpinner">Login</span>
+                <span *ngIf="showSpinner" class="d-inline-flex align-items-center">
+                  <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                  Procesando...
+                </span>
+              </button>
+
+              <div *ngIf="error" class="alert alert-danger mt-3 mb-0">{{ error }}</div>
+
+              <div class="d-flex justify-content-between mt-3">
+                <!-- <a (click)="openDialogForgotPassword()" class="text-decoration-none" style="cursor:pointer;">¿Olvidó su contraseña?</a> -->
+                <a (click)="openDialogEnterpriseRegister()" class="text-decoration-none" style="cursor:pointer;">Registrarse</a>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
